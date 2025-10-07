@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Login</title></head>
+<body>
+  <h1>Login</h1>
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label>Usuario</label><br>
+    <input type="text" name="username"><br><br>
+    <label>Contraseña</label><br>
+    <input type="password" name="password"><br><br>
+    <button type="submit">Entrar</button>
+  </form>
+  <p><a href="{% url 'register' %}">Registrarme</a></p>
+</body>
+</html>
